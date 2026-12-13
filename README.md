@@ -23,7 +23,7 @@ Repository Structure
 Experimental Pipeline
 
 
-1. Hidden-State Extraction & Geodesic Null Model (1_extract_trajectories.py)
+1. Hidden-State Extraction & Geodesic Null Model (01b_deep_scan.py)
 
 Extracts token-by-token hidden states across 13 layers (L00 to L36) of Qwen/Qwen2.5-3B-Instruct under four generation regimes plus a spherical null baseline:
 • normal — standard mathematical reasoning (temp=0.65, rep_penalty=1.12)
@@ -32,14 +32,14 @@ Extracts token-by-token hidden states across 13 layers (L00 to L36) of Qwen/Qwen
 • semantic_collapse — high-entropy sampling breakdown (temp=3.20)
 • null_walk — synthetic geodesic random walk on \(\mathbb{S}^{2047}\) preserving reference step angles and norms
 
-2. Offline Homology & Wasserstein Analysis (2_offline_tda_wasserstein.py)
+2. Offline Homology & Wasserstein Analysis (02b_phase_analysis.py)
 
 Computes persistence diagrams (\(H_0, H_1, H_2\)) via ripser and quantifies topological divergence across layers using:
 • Persistent Entropy (\(E_1, E_2\))
 • Betti Curve Area (\(\text{BCA}_{1}\))
 • Pairwise 1-Wasserstein Distances between persistence diagrams at Layer 27
 
-3. Closed-Loop Circuit Breaker (3_online_circuit_breaker.py)
+3. Closed-Loop Circuit Breaker (05_tda_circuit_breaker.py)
 
 Runs inline during autoregressive token generation (past_key_values cache) on Layer 27 (WINDOW = 75, CHECK_EVERY = 4). Upon detecting loop formation during a multi-step proof (Picard–Lindelöf theorem), the controller temporarily overrides sampling hyperparameters to escape the limit cycle and complete the derivation.
 
